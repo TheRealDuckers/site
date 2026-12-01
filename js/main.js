@@ -66,23 +66,25 @@
     
   ];
 
-  buttons.forEach((b) => {
-    const a = document.createElement("a");
-    a.href = b.href;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.title = b.alt;
-    if (b.img) {
-      const img = document.createElement("img");
-      img.src = b.img;
-      img.alt = b.alt;
-      a.appendChild(img);
-    } else {
-      a.className = "buttons-text";
-      a.textContent = b.text;
-    }
-    buttonsGrid.appendChild(a);
-  });
+  if (buttonsGrid) {
+    buttons.forEach((b) => {
+      const a = document.createElement("a");
+      a.href = b.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = b.alt;
+      if (b.img) {
+        const img = document.createElement("img");
+        img.src = b.img;
+        img.alt = b.alt;
+        a.appendChild(img);
+      } else {
+        a.className = "buttons-text";
+        a.textContent = b.text;
+      }
+      buttonsGrid.appendChild(a);
+    });
+  }
 
   if (buttonsOpen && buttonsOverlay) {
     buttonsOpen.addEventListener("click", () => { buttonsOverlay.classList.add("active"); });
@@ -149,11 +151,14 @@
       e.preventDefault();
       if (status) status.textContent = "sending...";
       try {
-        const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        const formData = new FormData(form);
+        formData.delete("redirect");
+        const res = await fetch(form.action, { method: "POST", body: formData });
         const json = await res.json();
         if (json.success) {
           const redirectField = form.querySelector('[name="redirect"]');
-          const target = (redirectField && redirectField.value) || "thanks";
+          const redirectUrl = new URL((redirectField && redirectField.value) || "/thanks", window.location.origin);
+          const target = redirectUrl.pathname + redirectUrl.search + redirectUrl.hash;
           if (status) status.textContent = "sent. quack.";
           form.reset();
           setTimeout(() => { window.location.href = target; }, 600);
