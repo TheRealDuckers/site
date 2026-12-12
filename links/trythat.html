@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Playground</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --bg: #10131c;
+      --bar: #1a2030;
+      --panel: #151a27;
+      --line: #2b3448;
+      --text: #edf1fa;
+      --muted: #a3aec3;
+      --accent: #6d8cff;
+    }
+
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+      background: #252d40;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #303b54; }
+    button.primary { background: #4769d5; border-color: #6684ed; }
+    button.primary:hover { background: #5879e3; }
+
+    #app { display: none; width: 100%; height: 100%; }
+    #app.visible { display: flex; flex-direction: column; }
+
+    .toolbar {
+      height: 54px;
+      flex: 0 0 54px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { margin-right: auto; font-weight: 700; letter-spacing: .01em; }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .editor-panel {
+      width: min(42vw, 560px);
+      min-width: 260px;
+      display: none;
+      flex-direction: column;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+    }
+    .editor-panel.open { display: flex; }
+
+    .editor-label {
+      padding: 10px 13px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      resize: none;
+      border: 0;
+      outline: 0;
+      padding: 16px;
+      background: #111622;
+      color: #e7edff;
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+      tab-size: 2;
+    }
+
+    .preview { flex: 1; min-width: 0; background: white; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: white; }
+
+    .welcome {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .welcome-card { max-width: 440px; }
+    .welcome h1 { margin: 0 0 8px; font-size: 30px; }
+    .welcome p { margin: 0 0 20px; color: var(--muted); }
+
+    @media (max-width: 650px) {
+      .editor-panel { width: 48vw; min-width: 190px; }
+      .brand { display: none; }
+      .toolbar { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div id="welcome" class="welcome">
+    <div class="welcome-card">
+      <h1>Code Playground</h1>
+      <p>Paste an HTML page, run it in the preview, and edit it in the side panel.</p>
+      <button id="startBtn" class="primary">Open playground</button>
+    </div>
+  </div>
+
+  <main id="app">
+    <header class="toolbar">
+      <div class="brand">Code Playground</div>
+      <button id="editorBtn" type="button">Open side editor</button>
+      <button id="runBtn" class="primary" type="button">Run</button>
+      <button id="closeBtn" type="button">Close</button>
+    </header>
+
+    <div class="workspace">
+      <aside id="editorPanel" class="editor-panel">
+        <div class="editor-label">HTML code</div>
+        <textarea id="code" spellcheck="false" aria-label="Paste HTML code here"
+          placeholder="Paste your HTML code here..."></textarea>
+      </aside>
+      <section class="preview" aria-label="Code preview">
+        <iframe id="previewFrame" title="Code preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const welcome = document.getElementById("welcome");
+    const app = document.getElementById("app");
+    const editorPanel = document.getElementById("editorPanel");
+    const editorBtn = document.getElementById("editorBtn");
+    const code = document.getElementById("code");
+    const frame = document.getElementById("previewFrame");
+
+    function runCode() {
+      frame.srcdoc = code.value;
+    }
+
+    function openPlayground() {
+      welcome.style.display = "none";
+      app.classList.add("visible");
+      editorPanel.classList.add("open");
+      editorBtn.textContent = "Close side editor";
+      code.focus();
+    }
+
+    document.getElementById("startBtn").addEventListener("click", openPlayground);
+    document.getElementById("runBtn").addEventListener("click", runCode);
+
+    editorBtn.addEventListener("click", () => {
+      const isOpen = editorPanel.classList.toggle("open");
+      editorBtn.textContent = isOpen ? "Close side editor" : "Open side editor";
+    });
+
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      app.classList.remove("visible");
+      welcome.style.display = "grid";
+    });
+
+    code.addEventListener("keydown", event => {
+      if (event.key === "Tab") {
+        event.preventDefault();
+        const start = code.selectionStart;
+        const end = code.selectionEnd;
+        code.setRangeText("  ", start, end, "end");
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        runCode();
+      }
+    });
+  </script>
+</body>
+</html>
