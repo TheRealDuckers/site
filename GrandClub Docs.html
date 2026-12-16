@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>GrandClub Docs</title>
+<meta name="claude:search" content="Documentation for GrandClub, a WordPress club membership plugin: setup, Stripe payments, season pricing, grace periods, permissions, events, directory, classifieds and a members-only magazine. Page-by-page handbook with next/previous buttons and a toggle for deeper technical detail. Similar to Paid Memberships Pro docs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1f2937;--mut:#6b7280;--line:#e5e7eb;--card:#f4f7fb;--acc:#2563eb;--on:#fff;--code:#eef2f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8;--line:#243049;--card:#14203a;--acc:#7db0ff;--on:#0b1220;--code:#1c2944;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--mut:#94a3b8;--line:#243049;--card:#14203a;--acc:#7db0ff;--on:#0b1220;--code:#1c2944;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.2px}.logo b{color:var(--acc)}
+.sw{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;user-select:none}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 10px;font-size:15px}
+.w{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);align-self:start;max-height:calc(100vh - 70px);overflow:auto;padding:16px 8px 16px 18px;font-size:14px}
+nav a{display:block;padding:5px 10px;border-radius:6px;color:var(--mut);text-decoration:none}
+nav a:hover{background:var(--card)}nav a.cur{background:var(--acc);color:var(--on);font-weight:600}
+main{padding:22px 22px 40px;min-width:0}
+.pg{display:none}.pg.on{display:block}
+h1{margin:.2em 0 .4em;font-size:30px;letter-spacing:-.4px}h2{font-size:18px;margin:1.6em 0 .3em}
+a{color:var(--acc)}code{background:var(--code);padding:1px 5px;border-radius:4px;font:13px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+ol,ul{padding-left:22px}li{margin:3px 0}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.adv{display:none;margin:18px 0;padding:10px 16px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0;font-size:14.5px}
+.adv::before{content:"Under the hood";display:block;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+body.on .adv{display:block}
+.tip{padding:8px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin:14px 0}
+#pn{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.b{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;max-width:48%}.b:hover{border-color:var(--acc)}
+@media(max-width:800px){.w{grid-template-columns:1fr}nav{display:none;position:static;max-height:none;border-bottom:1px solid var(--line)}body.nav nav{display:block}#menu{display:block}main{padding:16px}}
+</style></head><body>
+<header><div style="display:flex;gap:10px;align-items:center"><button id="menu" aria-label="Pages">☰</button><span class="logo">Grand<b>Club</b> <span class="mut" style="font-weight:400;font-size:14px">Docs</span></span></div>
+<label class="sw"><input type="checkbox" id="adv"> Technical detail</label></header>
+<div class="w"><nav id="nav"></nav><main>
+
+<section class="pg" id="overview" data-t="Overview">
+<h1>GrandClub</h1>
+<p>GrandClub is a WordPress plugin that runs a club’s memberships end to end: joining, payment, renewals, access control and member communication, plus events, a directory, a classifieds board and a members-only magazine.</p>
+<ul><li>One fixed end date for every member, with a reduced price for late joiners</li><li>Grace periods, automatic reminders and optional auto-renew</li><li>Stripe payments; card details never touch your site</li><li>Permissions per membership type, with per-member overrides</li><li>Branded emails sent through a real email service</li></ul>
+<p><b>Needs:</b> WordPress 5.8+, PHP 7.4+, HTTPS, a Stripe account and (recommended) an email-service account.</p>
+<p class="mut">Read in order with the next/previous buttons, or jump from the menu. Switch on <b>Technical detail</b> (top right) for implementation notes.</p>
+<div class="adv">A standard WordPress plugin (folder <code>club-membership-manager</code>, code prefix <code>cmm_</code>). Members are ordinary WordPress users; GrandClub adds a row in its own tables keyed by <code>user_id</code>. It uses ten custom tables, three private custom post types (<code>cmm_listing</code>, <code>cmm_event</code>, <code>cmm_issue</code>) and one daily cron event, <code>cmm_daily</code>. There are no third-party SDKs: Stripe and email providers are called over REST.</div>
+</section>
+
+<section class="pg" id="install" data-t="Install &amp; setup wizard">
+<h1>Install &amp; setup wizard</h1>
+<ol><li><b>Plugins → Add New → Upload Plugin</b>, choose the zip, then <b>Activate</b>.</li><li>The <b>Setup Wizard</b> opens (re-open it any time under <b>Club Members → Setup Wizard</b>). Seven steps, each saved as you go and skippable: club &amp; branding, season &amp; pricing, grace period, Stripe, membership types, emails &amp; reminders, pages.</li><li>Check the <b>Dashboard</b> checklist; it lists anything still missing (a type, Stripe keys, pages).</li></ol>
+<h2>Branding</h2>
+<p>Upload a logo, pick a brand colour and tagline. Tick <b>Apply branding to the whole site</b> to also set the site title, tagline, logo and a link/button colour across your theme. The logo and colour are always used in emails and membership pages.</p>
+<div class="tip">Block themes: add the Join / My membership pages to your Navigation block in the Site Editor. Classic themes get menu items added for you.</div>
+<div class="adv">Activation builds tables with <code>dbDelta</code>, seeds permissions and default reminders, and grants the <code>cmm_manage</code> capability to administrators. All settings live in one option, <code>cmm_settings</code>, rendered from a single schema so the wizard and Settings screens share validation. Upgrades run on <code>plugins_loaded</code> by version comparison. Branding sets the <code>custom_logo</code> theme mod and <code>blogname</code>/<code>blogdescription</code>, and prints CSS variables (<code>--cmm-brand</code>) in <code>wp_head</code>. Data is only deleted on uninstall if <b>Advanced → Delete ALL plugin data</b> is ticked.</div>
+</section>
+
+<section class="pg" id="stripe" data-t="Stripe payments">
+<h1>Stripe payments</h1>
+<ol><li>In Stripe: <b>Developers → API keys</b>. Copy the secret key into <b>Settings → Stripe Payments</b> (use test mode first).</li><li><b>Developers → Webhooks → Add endpoint</b> with the URL shown in that settings tab (<code>/wp-json/cmm/v1/stripe-webhook</code>).</li><li>Select the events: <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>checkout.session.expired</code>, <code>charge.refunded</code>.</li><li>Paste the endpoint’s signing secret (<code>whsec_…</code>) into the matching field.</li><li>Pay once with test card <code>4242 4242 4242 4242</code>, then switch Mode to Live and repeat with live keys.</li></ol>
+<div class="tip">Refunds are recorded on the member’s history but do not change their dates; adjust those by hand.</div>
+<div class="adv"><b>Hardening.</b> Keys can be defined in <code>wp-config.php</code> (<code>CMM_STRIPE_LIVE_SECRET</code>, <code>CMM_STRIPE_TEST_SECRET</code>, <code>CMM_STRIPE_LIVE_WEBHOOK_SECRET</code>, <code>CMM_STRIPE_TEST_WEBHOOK_SECRET</code>) and then override the database. Prices are always computed server-side; the browser only sends the type ID. Webhooks are verified with HMAC-SHA256 over <code>t.payload</code> (5-minute tolerance) and the event’s <code>livemode</code> must match the active mode. A session is only applied if <code>client_reference_id</code>, currency and amount match the pending payment. The pending→paid flip is a single conditional <code>UPDATE</code>, so the webhook and the return redirect (which re-fetches the session in case the webhook is slow) can never both extend a membership. The redirect to Stripe is checked to be a <code>stripe.com</code> host.</div>
+</section>
+
+<section class="pg" id="email" data-t="Email &amp; reminders">
+<h1>Email &amp; reminders</h1>
+<p>Under <b>Settings → Emails</b> choose an email service (Resend, SendGrid, Mailgun, Postmark or Brevo), paste its API key and set a verified From address. Use <b>Send a test email</b> to check it. Every email carries your logo, colour and footer; WordPress’s own emails (password resets, etc.) are branded and routed through the service too.</p>
+<h2>Custom reminders</h2>
+<p><b>Emails &amp; Reminders</b> lists ready-made reminders you can edit, switch off or add to. Triggers:</p>
+<ul><li><b>Scheduled</b> (with a number of days): before expiry, after expiry, before the grace period ends, before an auto-renewal charge</li><li><b>Events:</b> member joins, member renews, grace period starts, membership lapses, auto-renewal fails</li></ul>
+<p>Restrict a reminder to one membership type, send to the member, admins or both, and use placeholders such as <code>{first_name}</code>, <code>{membership_type}</code>, <code>{expiry_date}</code>, <code>{grace_end_date}</code>, <code>{days_left}</code>, <code>{amount}</code>, <code>{charge_date}</code>, <code>{renew_url}</code> and <code>{account_url}</code>.</p>
+<div class="adv">Provider drivers post JSON (form data for Mailgun) to each API; failures are stored in <code>cmm_mail_last_error</code> and shown in Settings. A <code>pre_wp_mail</code> filter reroutes core mail through the same driver, skipping messages with attachments or Cc/Bcc. Plain-text core mail is wrapped in the branded HTML template; a marker comment prevents double-wrapping. Scheduled reminders run in <code>cmm_daily</code>; the unique key (reminder, member, expiry date) in <code>cmm_reminder_log</code> guarantees one send per period, and a 3-day catch-up covers a missed cron run. Imported members’ welcome emails are queued 40 per minute.</div>
+</section>
+
+<section class="pg" id="types" data-t="Types &amp; permissions">
+<h1>Membership types &amp; permissions</h1>
+<p>Create as many <b>Membership Types</b> as you need (Full, Junior, Family…). Each has a price, an optional fixed late-season price, an optional grace period, an availability setting (public or admin-assigned) and a set of permissions.</p>
+<p><b>Permissions</b> describe what a member may do. Built in: members area, directory, book events, vote, bring guests, facilities, post listings, read the latest Digest. Add your own under <b>Permissions</b>. Each permission can be allowed or blocked during a grace period.</p>
+<p>On a member’s page, any permission can be overridden to <b>Always allow</b> or <b>Always deny</b>. During grace, access is <b>full</b>, <b>limited</b> (only permissions marked allowed) or <b>none</b>, set under Grace Period.</p>
+<div class="adv"><b>Resolution order:</b> administrators pass → member must be <code>active</code> or <code>grace</code> → per-member override (deny always wins) → grace gating → type’s permission list. Check access with <code>CMM_Access::user_can('book_events', $user_id)</code> or <code>current_user_can('cmm_perm_book_events')</code>. A type may also grant a WordPress role while the member is current; roles that can edit others’ content or administer the site are refused, and only administrators can assign a role-granting type.</div>
+</section>
+
+<section class="pg" id="season" data-t="Season, pricing &amp; grace">
+<h1>Season, pricing &amp; grace periods</h1>
+<p>Memberships don’t last a year from sign-up; they end on one date for everyone. Set it under <b>Settings → Season &amp; Pricing</b>.</p>
+<table><tr><th>Setting</th><th>Example</th><th>Effect</th></tr><tr><td>Membership ends</td><td>31 March</td><td>Every membership expires on this date</td></tr><tr><td>Reduced price starts</td><td>1 October, 50%</td><td>Joining on or after this date costs less for the rest of the season</td></tr><tr><td>Roll-over days</td><td>30</td><td>Joiners in the last 30 days pay for next season instead</td></tr><tr><td>Renewals open</td><td>60 days before</td><td>Earliest an active member can renew</td></tr><tr><td>Grace period</td><td>30 days</td><td>Time after expiry to renew; optional late fee</td></tr></table>
+<p>Status moves automatically: <b>Active → Grace → Expired</b>. Admins can set <b>Suspended</b> or <b>Cancelled</b> by hand.</p>
+<div class="adv"><b>Quote:</b> the target season ends on the first season-end date on or after today (or, for a current member, after their expiry). The reduced price applies when today ≥ that season’s discount start, using the type’s fixed late price or the percentage. A late fee is added when status is <code>grace</code>. Dates use the site time zone; 29 Feb clamps to the month length. Status is computed lazily whenever a member is read and again in the daily cron. Active-member renewal always buys the next season at full price.</div>
+</section>
+
+<section class="pg" id="joining" data-t="Joining &amp; verification">
+<h1>Joining &amp; email verification</h1>
+<p>Put <code>[cmm_join]</code> on a page (the wizard can create it). New people fill in a short form, then:</p>
+<ol><li>They get a branded email with one <b>Confirm my email</b> button.</li><li>Clicking it logs them in and sends them straight to Stripe to pay.</li></ol>
+<p>The form shows the steps, and there’s a resend button. Turn verification off under <b>Settings → Sign-up &amp; Accounts</b>.</p>
+<h2>Custom sign-up fields</h2>
+<p><b>Sign-up Fields</b> lets you add questions (text, phone, date, dropdown, tick box) and <b>agreements</b> whose date is recorded. Choose which appear on sign-up, which are required, which members can edit, and which show in the directory.</p>
+<div class="adv">Links are single-use, expire after 48 hours and are stored as a SHA-256 hash in user meta. Accounts that never confirm are deleted after 7 days. The form has a honeypot, a nonce, and a limit of 5 sign-ups per hour per IP. New users get the site’s default role unless that role is risky (then <code>subscriber</code>). Field values are user meta (<code>cmm_f_&lt;key&gt;</code>); consent also stores <code>cmm_consent_&lt;key&gt;</code> with a timestamp and the wording agreed. The chosen type is held in <code>cmm_pending_join</code> until confirmation.</div>
+</section>
+
+<section class="pg" id="account" data-t="My membership">
+<h1>My membership (self-service)</h1>
+<p>Put <code>[cmm_account]</code> on a page. Members can:</p>
+<ul><li>See status, type, expiry, grace end and what they’re allowed to do</li><li>Renew, and see exactly what it will cost</li><li>Edit their name and extra details, and choose whether to appear in the directory</li><li>Change type: an upgrade is charged for the difference over the days left; moving to a cheaper type happens at the next renewal</li><li>Open a printable receipt for any payment (add your address and footer in Sign-up &amp; Accounts)</li></ul>
+<p>The “My membership” menu link is only shown to members.</p>
+<div class="adv"><b>Upgrade charge</b> = (new price × ratio − amount paid) × days left ÷ days in season, where ratio = amount paid ÷ old list price (capped at 1) so a late-season discount carries over. Upgrades are recorded as payments of kind <code>upgrade</code>. Receipts are nonce-protected and only open for the payment’s owner or a manager. The menu link is removed with the <code>wp_nav_menu_objects</code>, <code>wp_list_pages_excludes</code> and <code>render_block</code> filters.</div>
+</section>
+
+<section class="pg" id="autorenew" data-t="Auto-renew">
+<h1>Auto-renew</h1>
+<p>Switch on <b>Settings → Auto-renew</b>. The sign-up form then offers “Renew automatically”, and members can turn it on or off, or update their card, in My membership. The card is saved with Stripe; GrandClub never sees it.</p>
+<ul><li>Charged a set number of days before expiry</li><li>An email goes out first (“Auto-renew heads-up” reminder)</li><li>If a charge fails the member is emailed; it retries daily up to your limit, then stops</li></ul>
+<div class="tip">Cards that need extra authentication can’t be charged automatically; the member gets the failure email and renews by hand.</div>
+<div class="adv">Cards are saved through Checkout with <code>setup_future_usage=off_session</code> (at payment) or Checkout <code>mode=setup</code> (later). The daily job selects members with a saved method whose expiry is within the window and claims the day with an atomic <code>UPDATE autorenew_last</code>, then creates an off-session, confirmed PaymentIntent with the idempotency key <code>cmm_renew_&lt;payment_id&gt;</code>. Only status <code>succeeded</code> extends the membership; anything else is logged, increments <code>autorenew_failures</code> and fires the <code>on_autorenew_failed</code> email.</div>
+</section>
+
+<section class="pg" id="members" data-t="Members, import &amp; reports">
+<h1>Managing members</h1>
+<h2>Member manager</h2>
+<p><b>Club Members → Members</b>: search, filter by status or type, bulk-suspend/cancel/recalculate, export CSV. A member’s page lets you change type, dates and status, override permissions, record cash/cheque/bank payments (which extend the membership), email them, and see their payments and history.</p>
+<h2>Import</h2>
+<p><b>Import</b> accepts a CSV with <code>email</code> (required), <code>first_name</code>, <code>last_name</code>, <code>type</code>, <code>start_date</code>, <code>expiry_date</code> (2027-03-31 or 31/03/2027), <code>status</code>, <code>notes</code> and any sign-up field key. A preview shows problems; nothing is created until you confirm. New accounts get a branded “set your password” email.</p>
+<h2>Reports</h2>
+<p>Revenue, new vs renewing members, retention against last season, breakdown by type and method, a 12-month view and recent lapses, with CSV export of payments.</p>
+<div class="adv">Import parses up to 5,000 rows, keeps the validated rows in a one-hour transient, and emails in batches of 40. Retention = members who paid for the previous season <i>and</i> this one ÷ those who paid for the previous season. Payments record <code>kind</code> (<code>new</code>, <code>renewal</code>, <code>upgrade</code>); older rows have none. Exports neutralise spreadsheet formulas by prefixing risky cells with an apostrophe.</div>
+</section>
+
+<section class="pg" id="restrict" data-t="Restricting content">
+<h1>Restricting content</h1>
+<ul><li><b>Pages and posts:</b> use the <b>Membership access</b> box: everyone, any current member, or members with a specific permission. The Pages/Posts lists show an Access column.</li><li><b>Part of a page:</b> <code>[cmm_restrict permission="book_events"]…[/cmm_restrict]</code>. Use <code>permission="*"</code> for any member and <code>type="full,junior"</code> to limit by type.</li><li><b>Prompts:</b> <code>[cmm_cta]</code> shows “You’re not a member – sign up!” and “If you are, log in”.</li></ul>
+<div class="tip">Administrators always see restricted content; test in a private window.</div>
+<div class="adv">Enforcement is a <code>the_content</code> filter, so the REST API and feeds are covered; manual excerpts, titles and page-builder raw output are not hidden. Restricted views send <code>DONOTCACHEPAGE</code>; still exclude the account, join and board pages in your cache plugin. The setting is the protected post meta <code>_cmm_perm</code>.</div>
+</section>
+
+<section class="pg" id="listings" data-t="For Sale / Wanted">
+<h1>For Sale / Wanted</h1>
+<p>Put <code>[cmm_classifieds]</code> on a page. Everyone can browse and search; only members with <b>Post listings</b> can post (with up to 3 photos), edit, mark sold, relist or delete their own. Visitors who are logged in message the poster through a form, so email addresses stay private. Settings cover moderation, expiry, per-member limits and photo count.</p>
+<div class="adv">Listings are a private post type with plugin-defined capabilities (managers only). Uploads are limited to JPG/PNG/GIF/WebP, 5 MB each, validated by WordPress. Enquiries are sent with <code>Reply-To</code> set to the sender and limited to 1 per minute and 10 per hour; “Only members can message posters” is available. Expired or sold listings drop out of queries via meta filters rather than being deleted.</div>
+</section>
+
+<section class="pg" id="directory" data-t="Member directory">
+<h1>Member directory</h1>
+<p>Enable it under <b>Settings → Member Directory</b> and put <code>[cmm_directory]</code> on a page. Only members with the <b>View the member directory</b> permission can see it, and only members who opted in are listed. By default nobody is listed until they choose to be. Members can message each other through a form; emails are never shown.</p>
+<div class="adv">Opt-in is user meta <code>cmm_dir_optin</code>; the default is a setting. Only <code>active</code> members are queried (one joined, prepared SQL query with paging). Fields flagged “show in directory” appear on cards. Messages are limited to 1 per minute and 10 per hour per member.</div>
+</section>
+
+<section class="pg" id="events" data-t="Events &amp; booking">
+<h1>Events &amp; booking</h1>
+<p>Add events under <b>Club Members → Events</b> (date and time, location, places, member price, guest price, maximum guests, when booking closes). Put <code>[cmm_events]</code> on a page. Anyone can see events; booking needs <b>Book events</b>, and guests need <b>Bring guests</b>.</p>
+<ul><li>Free events that fill up get a waiting list; places are offered automatically when someone cancels</li><li>Paid events go through Stripe; a place is held while the person pays</li><li>Members can cancel until a set number of days before; refunds are yours to make in Stripe</li><li>Confirmation and day-before reminder emails; attendee list and CSV on each event</li></ul>
+<div class="adv">Capacity checks and the booking insert run inside a MySQL <code>GET_LOCK</code> so the last place can’t be double-booked. Pending bookings count against capacity for the hold time, which equals the Stripe session’s <code>expires_at</code> (minimum 30 minutes); expired sessions release the place. Bookings live in <code>cmm_bookings</code> (pending, confirmed, waitlist, cancelled). Paid events have no waiting list.</div>
+</section>
+
+<section class="pg" id="digest" data-t="Digest magazine">
+<h1>Digest (monthly magazine)</h1>
+<p>Add issues under <b>Club Members → Digest issues</b>: title, issue month, cover (featured image), summary (excerpt) and a PDF. Put <code>[cmm_digest]</code> on a page and choose the name under <b>Settings → Digest</b>.</p>
+<ul><li>The <b>newest N issues</b> (you set N) are members-only; non-members still see the cover and summary</li><li>Older issues are public or members-only, your choice; any issue can override the rule</li><li>Members are emailed when an issue is published (switchable per issue)</li></ul>
+<div class="adv">PDFs are stored in <code>uploads/cmm-digest/</code> under random 24-character names, behind a deny-all <code>.htaccess</code> (on nginx add your own deny rule). They are only delivered by PHP at <code>?cmm_download=&lt;id&gt;</code> after a permission check, with <code>private, no-store</code> caching. Uploads must end in <code>.pdf</code> and start with <code>%PDF-</code>. The access rule ranks issues by issue month. Notifications go out in batches of 40 through the <code>cmm_digest_notify</code> cron event.</div>
+</section>
+
+<section class="pg" id="security" data-t="Security &amp; privacy">
+<h1>Security &amp; privacy</h1>
+<ul><li>Card data never reaches your site; payments are confirmed by signed Stripe webhooks</li><li>Admin actions check capabilities and nonces; messages shown after redirects can’t be forged from a link</li><li>Sign-up, messaging and verification links are rate-limited</li><li>API keys can live in <code>wp-config.php</code></li><li>Member records, payments, bookings and listings appear in WordPress’s <b>Export / Erase Personal Data</b> tools (payment records are kept for accounting when erasing)</li></ul>
+<div class="adv">All SQL with variables goes through <code>$wpdb-&gt;prepare()</code>; output is escaped; uploads are validated by type, size and signature. Role-granting types are limited to low-privilege roles. Pages that vary per visitor send <code>DONOTCACHEPAGE</code>. Always test Stripe, including a refund, in test mode before going live, and keep WordPress and PHP updated.</div>
+</section>
+
+<section class="pg" id="reference" data-t="Reference">
+<h1>Reference</h1>
+<h2>Shortcodes</h2>
+<table><tr><td><code>[cmm_join]</code></td><td>Sign-up and renewal form</td></tr><tr><td><code>[cmm_account]</code></td><td>My membership</td></tr><tr><td><code>[cmm_cta]</code></td><td>Sign-up / log-in prompt</td></tr><tr><td><code>[cmm_restrict permission="" type="" message=""]</code></td><td>Members-only block</td></tr><tr><td><code>[cmm_classifieds]</code></td><td>For Sale / Wanted</td></tr><tr><td><code>[cmm_directory]</code></td><td>Member directory</td></tr><tr><td><code>[cmm_events]</code></td><td>Events and booking</td></tr><tr><td><code>[cmm_digest]</code></td><td>Magazine</td></tr></table>
+<h2>Admin menu</h2>
+<p>Dashboard · Members · Reports · Membership Types · Permissions · Sign-up Fields · Emails &amp; Reminders · Import · Settings · Setup Wizard · For Sale / Wanted · Events · Digest issues</p>
+<div class="adv"><b>Actions:</b> <code>cmm_status_changed($id,$old,$new)</code>, <code>cmm_payment_applied($payment_id,$member_id,$is_first)</code>, <code>cmm_member_changed($id)</code>, <code>cmm_member_deleted($id,$user_id)</code>, <code>cmm_payment_refunded($id,$full)</code>. <b>Statuses:</b> pending, active, grace, expired, suspended, cancelled. <b>Tables</b> (prefix <code>cmm_</code>): types, type_perms, perms, members, member_perms, payments, reminders, reminder_log, log, bookings. <b>Options:</b> <code>cmm_settings</code>, <code>cmm_fields</code>. <b>Capability:</b> <code>cmm_manage</code> (administrators plus roles you choose under Access &amp; Roles). <b>Constants:</b> <code>CMM_STRIPE_{TEST,LIVE}_SECRET</code>, <code>CMM_STRIPE_{TEST,LIVE}_WEBHOOK_SECRET</code>, <code>CMM_MAIL_API_KEY</code>. <b>Cron:</b> <code>cmm_daily</code> refreshes statuses, charges auto-renewals, sends reminders and event reminders, and clears stale sign-ups.</div>
+</section>
+
+<div id="pn"></div></main></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('.pg')),nav=document.getElementById('nav'),pn=document.getElementById('pn'),t=document.getElementById('adv'),B=document.body;
+nav.innerHTML=S.map(function(s){return '<a href="#'+s.id+'">'+s.dataset.t+'</a>'}).join('');
+function go(){var id=location.hash.slice(1),i=Math.max(0,S.findIndex(function(s){return s.id===id})),p=S[i-1],n=S[i+1];
+S.forEach(function(s,j){s.classList.toggle('on',j===i)});
+[].forEach.call(nav.children,function(a,j){a.classList.toggle('cur',j===i)});
+pn.innerHTML=(p?'<a class="b" href="#'+p.id+'">← '+p.dataset.t+'</a>':'<span></span>')+(n?'<a class="b" href="#'+n.id+'" style="margin-left:auto;text-align:right">'+n.dataset.t+' →</a>':'<span></span>');
+document.title=S[i].dataset.t.replace(/&amp;/g,'&')+' · GrandClub Docs';B.classList.remove('nav');window.scrollTo(0,0)}
+function ap(){B.classList.toggle('on',t.checked);try{localStorage.setItem('gc-adv',t.checked?'1':'0')}catch(e){}}
+try{t.checked=localStorage.getItem('gc-adv')==='1'}catch(e){}
+t.onchange=ap;ap();
+document.getElementById('menu').onclick=function(){B.classList.toggle('nav')};
+addEventListener('hashchange',go);go();
+</script></body></html>
